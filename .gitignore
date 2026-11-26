@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# data ulasan tidak ikut diunggah
+Hasil_*.csv
+hasil_scraper_*.csv
+frekuensi_kata_*.csv
