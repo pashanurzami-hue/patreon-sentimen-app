@@ -1,19 +1,19 @@
 {
-  "n_train": 112,
+  "n_train": 114,
   "n_test": 29,
-  "best_by_cv": "SVM",
+  "best_by_cv": "Logistic Regression",
   "models": {
     "SVM": {
-      "cv_mean": 0.7237154150197629,
-      "cv_std": 0.09037824042971014,
-      "test_accuracy": 0.5862068965517241,
-      "test_precision_macro": 0.5777777777777777,
-      "test_recall_macro": 0.5673076923076923,
-      "test_f1_macro": 0.5606060606060606,
+      "cv_mean": 0.7276679841897232,
+      "cv_std": 0.03580076481968145,
+      "test_accuracy": 0.6206896551724138,
+      "test_precision_macro": 0.6157894736842104,
+      "test_recall_macro": 0.6057692307692308,
+      "test_f1_macro": 0.6037267080745341,
       "confusion_matrix": [
         [
-          5,
-          8
+          6,
+          7
         ],
         [
           4,
@@ -22,16 +22,16 @@
       ]
     },
     "KNN": {
-      "cv_mean": 0.5972332015810277,
-      "cv_std": 0.08012511892423471,
-      "test_accuracy": 0.5517241379310345,
-      "test_precision_macro": 0.5326086956521738,
-      "test_recall_macro": 0.5216346153846154,
-      "test_f1_macro": 0.49122807017543857,
+      "cv_mean": 0.6308300395256917,
+      "cv_std": 0.05077782404032167,
+      "test_accuracy": 0.5862068965517241,
+      "test_precision_macro": 0.5811688311688312,
+      "test_recall_macro": 0.5600961538461539,
+      "test_f1_macro": 0.5421052631578948,
       "confusion_matrix": [
         [
-          3,
-          10
+          4,
+          9
         ],
         [
           3,
@@ -40,52 +40,52 @@
       ]
     },
     "Naive Bayes": {
-      "cv_mean": 0.6604743083003952,
-      "cv_std": 0.09827838904613473,
-      "test_accuracy": 0.7931034482758621,
-      "test_precision_macro": 0.797979797979798,
-      "test_recall_macro": 0.7836538461538461,
-      "test_f1_macro": 0.7867647058823529,
+      "cv_mean": 0.658102766798419,
+      "cv_std": 0.10715764198992854,
+      "test_accuracy": 0.7586206896551724,
+      "test_precision_macro": 0.7573529411764706,
+      "test_recall_macro": 0.7524038461538461,
+      "test_f1_macro": 0.7539393939393939,
       "confusion_matrix": [
         [
           9,
           4
         ],
         [
-          2,
-          14
+          3,
+          13
         ]
       ]
     },
     "Random Forest": {
-      "cv_mean": 0.6324110671936759,
-      "cv_std": 0.11980262583057164,
-      "test_accuracy": 0.7586206896551724,
-      "test_precision_macro": 0.7684210526315789,
-      "test_recall_macro": 0.7451923076923077,
-      "test_f1_macro": 0.7478260869565218,
+      "cv_mean": 0.7201581027667985,
+      "cv_std": 0.08772210591988032,
+      "test_accuracy": 0.6896551724137931,
+      "test_precision_macro": 0.6921052631578948,
+      "test_recall_macro": 0.6754807692307692,
+      "test_f1_macro": 0.675776397515528,
       "confusion_matrix": [
         [
-          8,
-          5
+          7,
+          6
         ],
         [
-          2,
-          14
+          3,
+          13
         ]
       ]
     },
     "Decision Tree": {
-      "cv_mean": 0.658893280632411,
-      "cv_std": 0.08915299925588885,
-      "test_accuracy": 0.7241379310344828,
-      "test_precision_macro": 0.7247474747474747,
-      "test_recall_macro": 0.7139423076923077,
-      "test_f1_macro": 0.7156862745098038,
+      "cv_mean": 0.7011857707509881,
+      "cv_std": 0.03779615205654361,
+      "test_accuracy": 0.6896551724137931,
+      "test_precision_macro": 0.6921052631578948,
+      "test_recall_macro": 0.6754807692307692,
+      "test_f1_macro": 0.675776397515528,
       "confusion_matrix": [
         [
-          8,
-          5
+          7,
+          6
         ],
         [
           3,
@@ -94,26 +94,8 @@
       ]
     },
     "Neural Network": {
-      "cv_mean": 0.6778656126482213,
-      "cv_std": 0.13423031978604275,
-      "test_accuracy": 0.7241379310344828,
-      "test_precision_macro": 0.7388888888888889,
-      "test_recall_macro": 0.7067307692307692,
-      "test_f1_macro": 0.7070707070707071,
-      "confusion_matrix": [
-        [
-          7,
-          6
-        ],
-        [
-          2,
-          14
-        ]
-      ]
-    },
-    "Logistic Regression": {
-      "cv_mean": 0.7055335968379446,
-      "cv_std": 0.0865874308458811,
+      "cv_mean": 0.7280632411067194,
+      "cv_std": 0.016843696247164034,
       "test_accuracy": 0.6551724137931034,
       "test_precision_macro": 0.6515151515151515,
       "test_recall_macro": 0.6442307692307692,
@@ -122,6 +104,24 @@
         [
           7,
           6
+        ],
+        [
+          4,
+          12
+        ]
+      ]
+    },
+    "Logistic Regression": {
+      "cv_mean": 0.7454545454545455,
+      "cv_std": 0.058230345804594144,
+      "test_accuracy": 0.6896551724137931,
+      "test_precision_macro": 0.6862745098039216,
+      "test_recall_macro": 0.6826923076923077,
+      "test_f1_macro": 0.6836363636363636,
+      "confusion_matrix": [
+        [
+          8,
+          5
         ],
         [
           4,
