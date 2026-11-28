@@ -78,8 +78,16 @@ for w in warnings_list():
 names = list(models)
 default = names.index(meta["best_by_cv"]) if meta and meta["best_by_cv"] in names else 0
 model_name = st.sidebar.selectbox("Model", names, index=default)
-st.sidebar.markdown("Akurasi hasil penelitian bersifat moderat (±62–76%) karena data kecil "
-                    "dan label berasal dari rating, jadi gunakan hasil sebagai indikasi.")
+if meta and meta.get("best_by_cv") in meta.get("models", {}):
+    _b = meta["best_by_cv"]; _m = meta["models"][_b]
+    _fmt = lambda x: f"{x*100:.2f}".replace(".", ",") + "%"
+    st.sidebar.markdown(
+        f"**Hasil penelitian (model terbaik: {_b})**  \n"
+        f"Rata-rata akurasi cross-validation: **{_fmt(_m['cv_mean'])}**  \n"
+        f"Akurasi data uji: **{_fmt(_m['test_accuracy'])}**  \n"
+        f"Data: {meta['n_train'] + meta['n_test']} ulasan ({meta['n_train']} latih, {meta['n_test']} uji).")
+st.sidebar.caption("Performa moderat karena data kecil dan label berasal dari rating, "
+                   "jadi gunakan hasil sebagai indikasi.")
 pipe = models[model_name]
 
 tab1, tab2, tab3 = st.tabs(["Prediksi satu ulasan", "Prediksi massal (CSV)", "Performa model"])
@@ -141,7 +149,7 @@ with tab3:
         tbl = pd.DataFrame(rows).sort_values("CV 5-fold (%)", ascending=False)
         st.dataframe(tbl.style.format({c: "{:.2f}" for c in tbl.columns if c != "Model"}),
                      use_container_width=True, hide_index=True)
-        st.bar_chart(tbl.set_index("Model")[["CV 5-fold (%)", "Akurasi uji (%)"]])
+        st.bar_chart(tbl.set_index("Model")[["CV 5-fold (%)", "Akurasi uji (%)"]], stack=False)
         cm = meta["models"][model_name]["confusion_matrix"]
         st.markdown(f"**Matriks konfusi {model_name}** (baris = aktual, kolom = prediksi)")
         st.dataframe(pd.DataFrame(cm, index=["Negatif", "Positif"], columns=["Negatif", "Positif"]))
